@@ -16,7 +16,7 @@ class SendMailTest extends TestCase
     {
         MailFake::fake();
 
-        $mail = new Mail();
+        $mail = new Mail;
         $mail
             ->setFromName('test source user name')
             ->setToName('test target user name')
@@ -44,7 +44,7 @@ class SendMailTest extends TestCase
             'originalFileName' => 'sample.txt',
         ];
 
-        $mail = new Mail();
+        $mail = new Mail;
         $mail
             ->setFromName('test source user name')
             ->setToName('test target user name')

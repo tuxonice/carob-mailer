@@ -9,7 +9,7 @@ class MailTest extends TestCase
 {
     public function test_mail_model(): void
     {
-        $mail = new Mail();
+        $mail = new Mail;
         $mail
             ->setToName('test name')
             ->setToEmail('user@example.com')

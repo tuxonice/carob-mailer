@@ -7,6 +7,7 @@ use App\Models\Mail;
 use App\Models\User;
 use App\Services\MailDeliveryService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail as MailFacade;
 use Laravel\Sanctum\Sanctum;
@@ -19,7 +20,7 @@ class MailerImprovementsTest extends TestCase
     public function test_email_is_marked_as_sent(): void
     {
         // Create a mail record
-        $mail = new Mail();
+        $mail = new Mail;
         $mail->setFromName('Test Sender')
             ->setToName('Test Recipient')
             ->setToEmail('recipient@example.com')
@@ -49,7 +50,7 @@ class MailerImprovementsTest extends TestCase
     public function test_error_handling_in_send_email_job(): void
     {
         // Create a mail record
-        $mail = new Mail();
+        $mail = new Mail;
         $mail->setFromName('Test Sender')
             ->setToName('Test Recipient')
             ->setToEmail('recipient@example.com')
@@ -86,7 +87,7 @@ class MailerImprovementsTest extends TestCase
     public function test_rate_limiting_on_api_endpoint(): void
     {
         // Fake the queue to prevent actual job processing
-        \Illuminate\Support\Facades\Bus::fake();
+        Bus::fake();
 
         // Authenticate
         $user = User::factory()->create();
