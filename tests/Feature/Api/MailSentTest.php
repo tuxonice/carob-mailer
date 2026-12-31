@@ -10,7 +10,7 @@ class MailSentTest extends TestCase
 {
     public function test_mailable_content(): void
     {
-        $mail = new Mail();
+        $mail = new Mail;
         $mail
             ->setFromName('test source user name')
             ->setToName('test target user name')

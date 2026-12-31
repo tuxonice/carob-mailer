@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Carob Mailer is a transactional email API (Laravel 12, PHP ^8.3) with a small Breeze/AdminLTE dashboard where users manage the Sanctum tokens used to call it.
+Carob Mailer is a transactional email API (Laravel 13, PHP ^8.4) with a small Breeze/AdminLTE dashboard where users manage the Sanctum tokens used to call it.
 
 ## Commands
 
@@ -21,7 +21,7 @@ vendor/bin/sail bin phpstan analyse --memory-limit=400M   # level 6, app/ only (
 ```
 
 - There is no JS build step (no npm or Vite); frontend assets are vendored under `resources/`.
-- CI (`.github/workflows/pipeline.yml`) runs Pint, PHPStan and the tests on PHP 8.3 and 8.4, using SQLite instead of MySQL.
+- CI (`.github/workflows/pipeline.yml`) runs Pint, PHPStan and the tests on PHP 8.4, using SQLite instead of MySQL.
 
 ### Stale route cache
 

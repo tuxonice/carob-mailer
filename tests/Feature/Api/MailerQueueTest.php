@@ -3,6 +3,7 @@
 namespace Tests\Feature\Api;
 
 use App\Jobs\SendEmail;
+use App\Mail\MailSent;
 use App\Models\Mail;
 use App\Models\User;
 use App\Services\MailDeliveryService;
@@ -66,7 +67,7 @@ class MailerQueueTest extends TestCase
     public function test_email_job_processes_correctly(): void
     {
         // Create a mail record
-        $mail = new Mail();
+        $mail = new Mail;
         $mail->setFromName('Test Sender')
             ->setToName('Test Recipient')
             ->setToEmail('recipient@example.com')
@@ -87,7 +88,7 @@ class MailerQueueTest extends TestCase
         $job->handle($mailDeliveryService);
 
         // Assert that an email was sent
-        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\MailSent::class, function ($mailable) use ($mail) {
+        \Illuminate\Support\Facades\Mail::assertSent(MailSent::class, function ($mailable) use ($mail) {
             return $mailable->mail->getId() === $mail->getId();
         });
 

@@ -16,7 +16,7 @@ class Base64FileRuleTest extends TestCase
             $passed = false;
         };
 
-        $base64File = new Base64File();
+        $base64File = new Base64File;
         $base64File->validate('test-attribute', $value, $fail);
 
         self::assertTrue($passed);
@@ -31,7 +31,7 @@ class Base64FileRuleTest extends TestCase
             $passed = false;
         };
 
-        $base64File = new Base64File();
+        $base64File = new Base64File;
         $base64File->validate('test-attribute', $value, $fail);
 
         self::assertFalse($passed);
