@@ -1,18 +1,17 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [
-        "config:base"
+        "config:recommended"
     ],
     "rangeStrategy": "pin",
-    "baseBranches": ["main"],
     "packageRules": [
         {
-            "updateTypes": ["patch", "pin", "digest"],
+            "matchUpdateTypes": ["patch", "pin", "digest"],
             "automerge": true
         },
         {
             "matchManagers": ["composer"],
-            "matchPackageNames": [
+            "matchDepNames": [
                 "php"
             ],
             "enabled": false
