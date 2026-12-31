@@ -38,11 +38,11 @@ pint: ##@setup run code style fixer
 .PHONY: pint
 
 pint-test: ##@setup run code style checker
-	vendor/bin/sail shell -c vendor/bin/pint --test
+	vendor/bin/sail bin pint --test
 .PHONY: pint-test
 
 phpstan: ##@setup run phpstan
-	vendor/bin/sail shell -c vendor/bin/phpstan analise --memory-limit=400M
+	vendor/bin/sail bin phpstan analyse --memory-limit=400M
 .PHONY: phpstan
 
 tests: ##@setup run tests
